@@ -292,6 +292,13 @@ Same as in Crash Bash.
 
 Join paths.
 
+#### `_print`
+
+Alias for `console.log`.
+See also
+[`echo`](
+  Functions.md#_echo).
+
 ##### `_pwd`
 
 Prints current directory.

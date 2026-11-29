@@ -122,9 +122,62 @@ echo \
   1>&2
 ```
 
+##### `_enumerate`
+
+Javascript implementation
+of the `enumerate`
+[Python](
+  https://python.org)
+function.
+
+```javascript
+const
+  _libcrash =
+    await import(
+      "libcrash-js)";
+const
+  _enumerate =
+    _libcrash._enumerate;
+
+function
+  _enumerate_example(
+    _list) {
+  let
+    _msg;
+  for ( [ _index,
+          _value ] of _enumerate(
+                        _list) ) {
+    _msg =
+      `Item no. '${_index}`' is ` +
+      `has value '${_value}'.`;
+    _print(
+      _msg);
+  }
+}
+
+const
+ _list = [
+   "python",
+   "javascript",
+ ];
+_enumerate_example(
+  _list);
+```
+
+##### `_env`
+
+Alias for `process.env`.
+On browser environments it's
+`process-browserify.env`.
+
 ##### `_exit`
 
-Alias to `process.exit`.
+Alias for `process.exit`.
+On browser environments it's
+`true` if input is `0` and
+`false` if input is `1`.
+It may become a `throw` in a later
+version.
 
 ##### `_file_append`
 

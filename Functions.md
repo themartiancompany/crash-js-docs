@@ -164,6 +164,10 @@ archive Stack Overflow threads,
 that platform is simply garbage at
 this point.
 
+I think it's a shame and unfortunately
+Richard seems to be right saying no
+good can ever come from there.
+
 ##### `_echo`
 
 Alias to `console.log`.

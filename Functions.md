@@ -138,27 +138,27 @@ and GNU `du`.
 I've opened a
 [question about this](
   https://stackoverflow.com/questions/80019510/how-to-get-real-size-not-apparent-according-to-gnu-du-of-a-file-using-node-js)
-on Stack Exchange but the community wants it
+on Stack Exchange but the community had it
 deleted.
 I've talked with Richard Stallman about the
-issue I'm having on Stack Exchange
-and he suggested to stop using Stack
-Exchange altogether.
-I agree with him Stack Exchange is a rogue platform,
+issues I'm having on Stack Exchange
+and he suggested to stop using it altogether.
+I agree with him the platform is rogue,
 but rewriting it from scratch
 to make it undeletable and uncensorable
 it's something which requires quite
 an amount of time.
 
-**EDIT**: the question about what the
-`--apparent-size` does has been closed
-and deleted by the community.
-The answer to that question was that
+Anyway, the answer to that question is
 to get the same behaviour of the
 `--apparent-size` option one has to
 use `lStatSync` rather than `statSync`.
 
-Given it can't even be referenced
+What we got here is on Stack Overflow
+you can't open Q&As when your user
+is targeted.
+
+Given the platform can't even be referenced
 because archive.org doesn't correctly
 archive Stack Overflow threads,
 that platform is simply garbage at

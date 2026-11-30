@@ -107,6 +107,49 @@ if ( _file_exists(
 
 Alias to `os.path.dirname`.
 
+##### `_du`
+
+Javascript implementation of GNU `du`.
+By default it sets `block_size` to `1`,
+while GNU `du` has `1024`.
+So by default calling this function
+is the same as calling `du -bs`,
+while to obtain GNU `du` default
+output one must run it with the
+proper block size:
+
+```javascript
+const
+  _block_size =
+    1024;
+const
+  [ _size,
+    _file_path ] =
+    du(
+      _file_path,
+      _block_size);
+```
+
+It must be noted there's a small difference
+in the bytes counted by this function
+using `_stat` (which is fs.StatFileSync)
+and GNU `du`.
+
+I've opened a
+[question about this](
+  https://stackoverflow.com/questions/80019510/how-to-get-real-size-not-apparent-according-to-gnu-du-of-a-file-using-node-js)
+on Stack Exchange but the community wants it
+deleted.
+I've talked with Richard Stallman about the
+issue I'm having on Stack Exchange
+and he suggested to stop using Stack
+Exchange altogether.
+I agree with him Stack Exchange is a rogue platform,
+but rewriting it from scratch
+to make it undeletable and uncensorable
+it's something which requires quite
+an amount of time.
+
 ##### `_echo`
 
 Alias to `console.log`.

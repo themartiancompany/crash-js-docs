@@ -150,6 +150,20 @@ to make it undeletable and uncensorable
 it's something which requires quite
 an amount of time.
 
+**EDIT**: the question about what the
+`--apparent-size` does has been closed
+and deleted by the community.
+The answer to that question was that
+to get the same behaviour of the
+`--apparent-size` option one has to
+use `lStatSync` rather than `statSync`.
+
+Given it can't even be referenced
+because archive.org doesn't correctly
+archive Stack Overflow threads,
+that platform is simply garbage at
+this point.
+
 ##### `_echo`
 
 Alias to `console.log`.

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Crash Javascript library functions</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <meta
+    property="og:type"
+    content="summary_large_image"
+  />
+  <meta
+    name="twitter:card"
+    content="summary"
+  />
+  <meta
+    property="og:title"
+    content="Crash Javascript library functions - Crash Javascript (crash-js) documentation"
+  />
+  <meta
+    property="og:description"
+    content="Crash Javascript library functions list with description."
+  />
+  <meta
+    property="og:url"
+    content="https://themartiancompany/github.io/crash-js-docs/Functions.html"
+  />
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      body {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      a {
+        color: #8ab4f8;
+      }
+      a:visited {
+        color: #c58af9;
+      }
+      pre, code {
+        background-color: #1e1e1e;
+        color: #f8f8f2;
+      }
+      blockquote {
+        color: #a0a0a0;
+        border-left-color: #444;
+      }
+      hr {
+        border-color: #444;
+      }
+    }
+  </style>
+</head>
+<body>
+<h3 id="crash-javascript-library-functions">Crash Javascript library
+functions</h3>
+<p>Here it follows a partial list of Crash Javascript library functions
+with a brief description of what they do and how to use it when not
+really immediate.</p>
+<h5 id="argv"><code>_argv</code></h5>
+<p>Returns <code>process.argv</code>.</p>
+<h5 id="argv_get"><code>_argv_get</code></h5>
+<p>Returns either a <code>process.argv</code> processed through
+<code>yargs</code> or one by <code>_argv_url_get</code>.</p>
+<h5 id="argv_url_get"><code>_argv_url_get</code></h5>
+<p>Returns a <code>process.argv</code> array obtained from the URL the
+browser is currently at.</p>
+<h5 id="cache_get"><code>_cache_get</code></h5>
+<p>Returns as a string the path of the XDG user cache directory.</p>
+<h5 id="cat"><code>_cat</code></h5>
+<p>Prints the content of a file.</p>
+<h5 id="cd"><code>_cd</code></h5>
+<p>Change directory.</p>
+<h5 id="cfg_dir_get"><code>_cfg_dir_get</code></h5>
+<p>See <a
+href="Functions.md#_config_dir_get"><code>_config_dir_get</code></a>.</p>
+<h5 id="chown"><code>_chown</code></h5>
+<p>Alias for <code>fs.chownSync</code>. For browsers it’s just a stub as
+of now.</p>
+<h5 id="cmdline_check"><code>_cmdline_check</code></h5>
+<p>Returns true if the file which contains it is named same as the
+argument. In programs it’s currently needed to tell Node.js or the
+browser environment how to parse command-line options.</p>
+<h5 id="config_dir_get"><code>_config_dir_get</code></h5>
+<p>Returns as a string the path of the XDG user configuration
+directory.</p>
+<h5 id="cp"><code>_cp</code></h5>
+<p>Alias to <code>fs.cpSync</code>.</p>
+<h5 id="cwd"><code>_cwd</code></h5>
+<p>See <a href="Functions.md#_pwd"><code>_pwd</code></a></p>
+<h5 id="dir_exists"><code>_dir_exists</code></h5>
+<p>To be used in place of Bash’ <code>-d</code>, i.e.:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="ot">-d</span> <span class="st">&quot;/path/to/directory&quot;</span> <span class="kw">]];</span> <span class="cf">then</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="dt">\</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;The directory exists.&quot;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> ( <span class="fu">_file_exists</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>       <span class="st">&quot;/path/to/directory&quot;</span>) {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">_echo</span>(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;The directory exists.&quot;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h5 id="dirname"><code>_dirname</code></h5>
+<p>Alias to <code>os.path.dirname</code>.</p>
+<h5 id="du"><code>_du</code></h5>
+<p>Javascript implementation of GNU <code>du</code>. By default it sets
+<code>block_size</code> to <code>1</code>, while GNU <code>du</code> has
+<code>1024</code>. So by default calling this function is the same as
+calling <code>du -bs</code>, while to obtain GNU <code>du</code> default
+output one must run it with the proper block size:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  _block_size <span class="op">=</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="dv">1024</span><span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  [ _size<span class="op">,</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    _file_path ] <span class="op">=</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">du</span>(</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>      _file_path<span class="op">,</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>      _block_size)<span class="op">;</span></span></code></pre></div>
+<p>It must be noted there’s a small difference in the bytes counted by
+this function using <code>_stat</code> (which is fs.StatFileSync) and
+GNU <code>du</code>.</p>
+<p>I’ve opened a <a
+href="https://stackoverflow.com/questions/80019510/how-to-get-real-size-not-apparent-according-to-gnu-du-of-a-file-using-node-js">question
+about this</a> on Stack Exchange but the community had it deleted. I’ve
+talked with Richard Stallman about the issues I’m having on Stack
+Exchange and he suggested to stop using it altogether. I agree with him
+the platform is rogue, but rewriting it from scratch to make it
+undeletable and uncensorable it’s something which requires quite an
+amount of time.</p>
+<p>Anyway, the answer to that question is to get the same behaviour of
+the <code>--apparent-size</code> option one has to use
+<code>lStatSync</code> rather than <code>statSync</code>.</p>
+<p>What we got here is on Stack Overflow you can’t open Q&amp;As when
+your user is targeted.</p>
+<p>Given the platform can’t even be referenced because archive.org
+doesn’t correctly archive Stack Overflow threads, that platform is
+simply garbage at this point.</p>
+<p>I think it’s a shame and unfortunately Richard seems to be right
+saying no good can ever come from there.</p>
+<h5 id="echo"><code>_echo</code></h5>
+<p>Alias to <code>console.log</code>.</p>
+<h5 id="echo2"><code>_echo2</code></h5>
+<p>Alias to <code>console.error</code>. Function’s name etimology is</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="dt">\</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;hooo&quot;</span> <span class="dt">\</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dv">1</span><span class="op">&gt;&amp;</span><span class="dv">2</span></span></code></pre></div>
+<h5 id="enumerate"><code>_enumerate</code></h5>
+<p>Javascript implementation of the <code>enumerate</code> <a
+href="https://python.org">Python</a> function.</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  _libcrash <span class="op">=</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> <span class="im">import</span>(</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;libcrash-js)&quot;</span><span class="op">;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  _enumerate <span class="op">=</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    _libcrash<span class="op">.</span><span class="at">_enumerate</span><span class="op">;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">_enumerate_example</span>(</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    _list) {</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    _msg<span class="op">;</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> ( [ _index<span class="op">,</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>          _value ] <span class="kw">of</span> <span class="fu">_enumerate</span>(</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>                        _list) ) {</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    _msg <span class="op">=</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>      <span class="vs">`Item no. &#39;</span><span class="sc">${</span>_index<span class="sc">}</span><span class="vs">`</span><span class="st">&#39; is ` +</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>      <span class="vs">`has value &#39;</span><span class="sc">${</span>_value<span class="sc">}</span><span class="vs">&#39;.`</span><span class="op">;</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">_print</span>(</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>      _msg)<span class="op">;</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a> _list <span class="op">=</span> [</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>   <span class="st">&quot;python&quot;</span><span class="op">,</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>   <span class="st">&quot;javascript&quot;</span><span class="op">,</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a> ]<span class="op">;</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="fu">_enumerate_example</span>(</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>  _list)<span class="op">;</span></span></code></pre></div>
+<h5 id="env"><code>_env</code></h5>
+<p>Alias for <code>process.env</code>. On browser environments it’s
+<code>process-browserify.env</code>.</p>
+<h5 id="exit"><code>_exit</code></h5>
+<p>Alias for <code>process.exit</code>. On browser environments it’s
+<code>true</code> if input is <code>0</code> and <code>false</code> if
+input is <code>1</code>. It may become a <code>throw</code> in a later
+version.</p>
+<h5 id="file_append"><code>_file_append</code></h5>
+<p>To be used in place of <code>&gt;&gt;</code>.</p>
+<h5 id="file_read"><code>_file_read</code></h5>
+<p>Alias for <a href="Functions.md#_cat"><code>_cat</code></a>.</p>
+<h5 id="file_write"><code>_file_write</code></h5>
+<p>To be used in place of <code>&gt;</code>.</p>
+<h5 id="fs_worker_start">`_fs_worker_start</h5>
+<p>In order for file system operations to work in browser environments
+this function needs to be run in a program before running the first
+read/write operation in the program and it starts the Web Worker which
+performs OPFS synchronous operations.</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  _worker <span class="op">=</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> <span class="fu">_fs_worker_start</span>(</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;fs-worker.js&quot;</span>)<span class="op">;</span></span></code></pre></div>
+<h4 id="get_cache"><code>_get_cache</code></h4>
+<p>See <a
+href="Functions.md#_cache_get"><code>_cache_get</code></a>.</p>
+<h4 id="get_config_dir"><code>_get_config_dir</code></h4>
+<p>See <a
+href="Functions.md#_config_dir_get"><code>config_dir_get</code></a>.</p>
+<h4 id="get_date_human"><code>_get_date_human</code></h4>
+<p>Same as in Crash Bash.</p>
+<h4 id="get_lib"><code>_get_lib</code></h4>
+<p>See <a href="Functions.md#_lib_get"><code>_lib_get</code></a>.</p>
+<h4 id="get_usr"><code>_get_usr</code></h4>
+<p>See <a href="Functions.md#_usr_get"><code>_usr_get</code></a>.</p>
+<h5 id="globals"><code>_globals</code></h5>
+<p>Same as <code>_globals</code> in Crash Bash.</p>
+<h5 id="global_get"><code>_global_get</code></h5>
+<p>Returns <code>global</code> on Node.js and <code>window</code> in
+browsers.</p>
+<h5 id="homedir_get"><code>_homedir_get</code></h5>
+<p>Returns home directory location path for the given platform.</p>
+<h5 id="json_read"><code>_json_read</code></h5>
+<p>To read JSON files into a variable.</p>
+<h5 id="lib_get"><code>_lib_get</code></h5>
+<p>Return the location of the system libraries directory
+(i.e. <code>&lt;usr&gt;/lib</code>); the value is obtained through
+<code>ldconfig</code> so it seamlessly works cross-platform.</p>
+<h5 id="ls"><code>_ls</code></h5>
+<p>Alias to <code>fs.readdirSync</code>.</p>
+<h5 id="mkdir"><code>_mkdir</code></h5>
+<p>Alias for <code>fs.mkdirSync</code>.</p>
+<h5 id="mktemp"><code>_mktemp</code></h5>
+<p>Javascript implementation of the <code>mktemp</code> command.</p>
+<h5 id="msg_error"><code>_msg_error</code></h5>
+<p>Same as in Crash Bash.</p>
+<h5 id="msg_info"><code>_msg_info</code></h5>
+<p>Same as in Crash Bash.</p>
+<h5 id="os_tmpdir"><code>_os_tmpdir</code></h5>
+<h5 id="path_join"><code>_path_join</code></h5>
+<p>Join paths.</p>
+<h4 id="print"><code>_print</code></h4>
+<p>Alias for <code>console.log</code>. See also <a
+href="Functions.md#_echo"><code>echo</code></a>.</p>
+<h5 id="pwd"><code>_pwd</code></h5>
+<p>Prints current directory.</p>
+<h5 id="range"><code>_range</code></h5>
+<p>Equivalent to <code>range</code> in Python.</p>
+<h5 id="realpath"><code>_realpath</code></h5>
+<p>Equivalent to <code>realpath</code> in Bash, prints the real path of
+a file in the file system resolving links. For OPFS it’s
+<code>_path.resolve</code>.</p>
+<h5 id="require"><code>_require</code></h5>
+<p>Asynchronous <code>require</code> override; it allows to load modules
+both from <code>&lt;usr&gt;/lib/node_modules/&lt;module-name&gt;</code>
+and LHS’ canonical <code>&lt;usr&gt;/lib/&lt;module-name&gt;</code>.</p>
+<p>To use this function, the library must be loaded with
+<code>import</code> rather than with <code>require</code> and the module
+in which it’s used must have <code>sourceType: "module"</code> key-value
+in its <code>package.json</code>.</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  _libcrash_module <span class="op">=</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> <span class="im">import</span>(</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;crash-js&quot;</span>)<span class="op">;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  _libcrash <span class="op">=</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    _libcrash_module<span class="op">.</span><span class="at">default</span><span class="op">;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  _require <span class="op">=</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    _libcrash_module<span class="op">.</span><span class="at">_require</span><span class="op">;</span></span></code></pre></div>
+<h5 id="rm"><code>_rm</code></h5>
+<p>Alias for <code>fs.rmSync</code>.</p>
+<h5 id="run"><code>_run</code></h5>
+<p>Javascript implementation of <code>_run</code> from the <a
+href="https://github.com/themartiancompany/crash-bash">Crash Bash</a>
+library, so a function which allows to call functions, spawn or run
+external processes or programs synchronously or asynchronously, with or
+without a timeout.</p>
+<h5 id="seq"><code>_seq</code></h5>
+<p>Equivalent to <code>seq</code> in Bash.</p>
+<h5 id="sleep"><code>_sleep</code></h5>
+<p>Equivalent to <code>sleep</code> in Bash.</p>
+<h5 id="source"><code>_source</code></h5>
+<p>See <a href="Functions.md#_require"><code>require</code></a></p>
+<h5 id="spawn"><code>_spawn</code></h5>
+<p>Synchronous spawn.</p>
+<h5 id="spawn_async"><code>_spawn_async</code></h5>
+<p>Aynchronous spawn.</p>
+<h5 id="split"><code>_split</code></h5>
+<p>The <code>_split</code> function from the <a
+href="https://github.com/themartiancompany/tmcsplit"><code>tmcsplit</code></a>
+The Martian Company’s GNU Split Javascript implementation module.</p>
+<h5 id="stat"><code>_stat</code></h5>
+<p>Return file system info for a file.</p>
+<h5 id="to_bash_ass_array"><code>_to_bash_ass_array</code></h5>
+<p>Converts an object into a Bash associative array. Clearly its
+compatible only with objects with maximum depth one.</p>
+<h5 id="usr_get"><code>_usr_get</code></h5>
+<p>Return the location of the user tree directory
+(i.e. <code>&lt;usr&gt;</code>).</p>
+<h5 id="yargv_get"><code>_yargv_get</code></h5>
+<p>Returns a Yargs digested <code>process.argv</code>.</p>
+<p><a href="README.html">Documentation homepage</a></p>
+<p>This document is released under the terms of the GNU Affero General
+Public License version 3.</p>
+</body>
+</html>

@@ -21,6 +21,10 @@
 
 ### Crash Javascript documentation
 
+Here it follows a partial list of Crash Javascript
+library functions with a brief description of what
+they do and how to use it when not really immediate.
+
 ##### `_argv`
 
 Returns `process.argv`.

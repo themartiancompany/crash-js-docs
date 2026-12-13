@@ -19,7 +19,7 @@
 [comment]: <> (See the GNU Affero General Public License)
 [comment]: <> (for more details.)
 
-### Crash Javascript documentation
+### Crash Javascript library functions
 
 Here it follows a partial list of Crash Javascript
 library functions with a brief description of what
@@ -468,6 +468,10 @@ tree directory (i.e. `<usr>`).
 ##### `_yargv_get`
 
 Returns a Yargs digested `process.argv`.
+
+
+[Documentation homepage](
+  README.md)
 
 This document is released under the terms of the
 GNU Affero General Public License version 3.

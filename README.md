@@ -53,5 +53,8 @@ contained in the Crash Bash library.
 - [Functions](
     Functions.md)
 
+- [Authors](
+    Authors.rst)
+
 The documentation is released under the terms of the
 GNU Affero General Public License version 3.

@@ -19,7 +19,7 @@
 [comment]: <> (See the GNU Affero General Public License)
 [comment]: <> (for more details.)
 
-### Crash Javascript documentation
+# Crash Javascript documentation
 
 The Crash Javascript library facilitates
 writing Javascript modules which do resemble
@@ -55,6 +55,14 @@ contained in the Crash Bash library.
 
 - [Authors](
     Authors.rst)
+
+## See also
+
+- [The Martian Company's Github git source code repository](
+    https://github.com/themartiancompany/crash-js)
+
+- [The Crash Bash library](
+    https://github.com/themartiancompany/crash-bash)
 
 The documentation is released under the terms of the
 GNU Affero General Public License version 3.

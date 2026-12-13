@@ -89,7 +89,7 @@ See
 
 ##### `_dir_exists`
 
-To be used in place of Bash' `-d`,
+To be used in place of GNU Bash' `-d`,
 i.e.:
 
 ```bash
@@ -100,12 +100,32 @@ fi
 ```
 
 ```javascript
-if ( _file_exists(
-       "/path/to/directory") {
+const
+  _target_directory_exists =
+    _file_exists(
+      "/path/to/directory");
+if ( _target_directory_exists ) {
   _echo(
-    "The directory exists."
+    "The directory exists.");
 }
 ```
+
+```bash
+_target_directory_exists="$(
+  _file_exists \
+    "/path/to/directory")"
+if [[ "${_target_directory_exists}" == "y" ]]; then
+  echo \
+    "The directory exists."
+elif [[ "${_target_directory_exists}" == "n" ]]; then
+  echo \
+    "The directory doesn't exist."
+fi
+}
+```
+
+In Bash is nice to read but it should not be
+used because it's slower.
 
 ##### `_dirname`
 

@@ -27,11 +27,11 @@
 SHELL ?= bash
 _VERSION ?= 1000000000000044.1000000000000001.1000000000000001
 _PROJECT=crash-js
-_DATA_TYPE ?= man
+_DATA_TYPE ?= docs
 _GHPAGES_CUSTOM_DOMAIN ?= true
 _DOMAIN_ROOT ?= humaninstrumentalityproject.org
 _DOMAIN ?= $(_PROJECT).$(_DATA_TYPE).$(_DOMAIN_ROOT)
-_DATA_DOMAIN ?= $(_PROJECT).data.$(_DOMAIN_ROOT)
+_DATA_DOMAIN ?= $(_PROJECT).$(_DATA_TYPE).$(_DOMAIN_ROOT)
 _GITHUB_NS ?= themartiancompany
 _GHPAGES_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)-$(_DATA_TYPE)
 _GHPAGES_DATA_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)-data
@@ -43,13 +43,13 @@ DOC_DIR=$(DESTDIR)$(PREFIX)/share/doc/$(_PROJECT)
 DATA_DIR=$(DESTDIR)$(PREFIX)/share/$(_PROJECT)
 MAN_DIR?=$(DESTDIR)$(PREFIX)/share/man
 
-MAN_FILES=\
-  $(wildcard \
-      *.1.rst)
-
-DOCS_FILES=\
+DOCS_MD_FILES=\
   $(wildcard \
       *.md)
+
+DOCS_RST_FILES=\
+  $(wildcard \
+      *.rst)
 
 _INSTALL_FILE=\
   install \
@@ -61,11 +61,165 @@ _INSTALL_DIR=\
   install \
     -vdm755
 
-all: build-man
+all: build-doc
 
 install: install-doc install-man
 
-gh-pages:
+build-doc:
+
+	mkdir \
+	  -p \
+	  "build"
+	sed \
+	  "s/insert.version.here/$(_VERSION)/g" \
+	  "variables.rst" > \
+	  "build/variables.rst"; \
+	_HTTP_URL="$(_HTTP_URL)"; \
+	_DATA_HTTP_URL="$(_DATA_HTTP_URL)"; \
+	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "true" ]]; then \
+	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
+	  _DATA_HTTP_URL="$(_GHPAGES_DATA_HTTP_URL)"; \
+	fi; \
+	sed \
+	  "s|insert.domain.here|$${_HTTP_URL}|g" \
+	  -i \
+	  "build/variables.rst"; \
+	sed \
+	  "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
+	  -i \
+	  "build/variables.rst"; \
+	cp \
+	  -r \
+	  "COPYING" \
+	  $(DOCS_MD_FILES) \
+	  $(DOCS_RST_FILES) \
+	  *".html" \
+	  *".tags" \
+	  "build"; \
+	for _file in *"tags.html"; do \
+	  sed \
+	    "s|insert.domain.here|$${_HTTP_URL}|g" \
+	    -i \
+	    "build/$${_file}"; \
+	  sed \
+	    "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
+	    -i \
+	    "build/$${_file}"; \
+	done; \
+	make \
+	  build-doc-md-$(HTML_GENERATOR); \
+	make \
+	  build-doc-rst-$(HTML_GENERATOR); \
+	cp \
+	  "build/README.html" \
+	  "build/index.html"; \
+	rm \
+	  -vf \
+	  "$${PWD}/build/"*".tags" \
+	  "$${PWD}/build/"*".tags.html" \
+	  "$${PWD}/build/"*".md" \
+	  "$${PWD}/build/"*".rst"
+
+build-doc-md-docutils:
+
+	cd \
+	  "build"; \
+	for _file in $(DOCS_MD_FILES); do \
+	  _msg=( \
+	    "Processing $${_file}" \
+	  ); \
+	  echo \
+	    "$${_msg[*]}"; \
+	  sed \
+	    "s/.md)/.html)/g" \
+	    -i \
+	    "$${PWD}/$${_file}"; \
+	  sed \
+	    "s/.rst)/.html)/g" \
+	    -i \
+	    "$${PWD}/$${_file}"; \
+	  rst2html \
+	    "$${PWD}/$${_file}" \
+	    "$${PWD}/$${_file%.md}.html"; \
+	done
+
+build-doc-md-pandoc:
+
+	cd \
+	  "build"; \
+	for _file in $(DOCS_MD_FILES); do \
+	  _msg=( \
+	    "Processing $${_file}" \
+	  ); \
+	  echo \
+	    "$${_msg[*]}"; \
+	  sed \
+	    "s/.md)/.html)/g" \
+	    -i \
+	    "$${PWD}/$${_file}"; \
+	  sed \
+	    "s/.rst)/.html)/g" \
+	    -i \
+	    "$${PWD}/$${_file}"; \
+	  cat \
+	    "$${PWD}/$${_file%.md}.tags" \
+	    "$${PWD}/$${_file}" > \
+	    "$${PWD}/$${_file%.md}.web.md"; \
+	  pandoc \
+	    --verbose \
+	    -s \
+	      "$${PWD}/$${_file%.md}.web.md" \
+	    -H \
+	      "$${PWD}/$${_file%.md}.tags.html" \
+	    -H \
+	      "dark-mode.html" \
+	    -V \
+	      title:"" \
+	    -o \
+	      "$${PWD}/$${_file%.md}.html"; \
+	done
+
+build-doc-rst-docutils:
+
+	cd \
+	  "build"; \
+	for _file in $(DOCS_RST_FILES); do \
+	  _msg=( \
+	    "Processing $${_file}" \
+	  ); \
+	  echo \
+	    "$${_msg[*]}"; \
+	  rst2html \
+	    "$${PWD}/$${_file}" \
+	    "$${PWD}/$${_file%.rst}.html"; \
+	done
+
+build-doc-rst-pandoc:
+
+	cd \
+	  "build"; \
+	for _file in $(DOCS_RST_FILES); do \
+	  _msg=( \
+	    "Processing $${_file}" \
+	  ); \
+	  echo \
+	    "$${_msg[*]}"; \
+	  rst2html \
+	    "$${PWD}/$${_file}" \
+	    "$${PWD}/$${_file%.rst}.html"; \
+	  pandoc \
+	    --verbose \
+	    -s \
+	      "$${PWD}/$${_file}" \
+	    -H \
+	      "$${PWD}/$${_file%.rst}.tags.html" \
+	    -H \
+	      "dark-mode.html" \
+	    -o \
+	      "$${PWD}/$${_file%.rst}.html"; \
+	done
+
+build-gh-pages:
 
 	git \
 	  clone \
@@ -81,7 +235,7 @@ gh-pages:
 	      "gh-pages" || \
 	true; \
 	make \
-	  build-man-html; \
+	  build-doc
 	git \
 	  -C \
 	    "build" \
@@ -94,312 +248,45 @@ gh-pages:
 	  -C \
 	    "build" \
 	  pull \
-	    "origin-$(_GITHUB_NS)" \
+	    "origin" \
 	      "gh-pages" || \
 	true; \
 	cd \
-	  build; \
+	  "build"; \
 	git \
 	  add \
-	    *".html"; \
+	    *".html" \
+	    "COPYING"; \
 	git \
  	  commit \
 	    -a \
 	    -S \
 	    -m \
-	    "Build manual pages."
-
-build-man:
-
-	mkdir \
-	  -p \
-	  "build"
-	cp \
-	  $(MAN_FILES) \
-	  AUTHORS.rst \
-	  "build"; \
-	sed \
-	  "s/insert.version.here/$(_VERSION)/g" \
-	  "variables.rst" > \
-	  "build/variables.rst"; \
-	_HTTP_URL="$(_HTTP_URL)"; \
-	_DATA_HTTP_URL="$(_DATA_HTTP_URL)"; \
-	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "false" ]]; then \
-	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
-	  _DATA_HTTP_URL="$(_GHPAGES_DATA_HTTP_URL)"; \
-	fi; \
-	for _file in "build/"*".rst"; do \
-	  sed \
-	    "s|insert.domain.here|$${_HTTP_URL}|g" \
-	    -i \
-	    "$${_file}"; \
-	  sed \
-	    "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
-	    -i \
-	    "$${_file}"; \
-	done; \
-	cp \
-	  "crash-bash.1" \
-	  "libcrash-bash.1"; \
-	make \
-	  build-man-docutils
-
-build-man-docutils:
-
-	cd \
-	  build; \
-	echo \
-	  "$${PWD}"; \
-	for _file in $(MAN_FILES); do \
-	  echo \
-	    "Building manual for '$${_file}'."; \
-	  rst2man \
-	    "$${PWD}/$${_file}" \
-	    "$${PWD}/$${_file%.rst}"; \
-	done
-
-build-man-pandoc:
-
-	cd \
-	  build; \
-	echo \
-	  "$${PWD}"; \
-	ls \
-	  -ls; \
-	for _file in $(MAN_FILES); do \
-	  echo \
-	    "Building manual for '$${_file}'."; \
-	  pandoc \
-	    --verbose \
-	    -M \
-	      "en" \
-	    -f \
-	      "rst" \
-	    -t \
-	      "man" \
-	    -s \
-	      "$${PWD}/$${_file}" \
-	    -o \
-	      "$${PWD}/$${_file%.rst}"; \
-	done
-
-build-man-html:
-
-	make \
-	  build-man; \
-	sed \
-	  "s/insert.version.here/$(_VERSION)/g" \
-	  "index.variables.rst" > \
-	  "build/index.variables.rst"; \
-	cp \
-	  -v \
-	  "index.rst" \
-	  *".html" \
-	  *".css" \
-	  "build"; \
-	cp \
-	  "build/$(_PROJECT).tags.html" \
-	  "build/lib$(_PROJECT).tags.html"; \
-	cp \
-	  "build/$(_PROJECT).1.rst" \
-	  "build/lib$(_PROJECT).1.rst"; \
-	sed \
-	  "s|$(_PROJECT).html|lib$(_PROJECT).html|g" \
-	  -i \
-	  "lib$(_PROJECT).tags.html"; \
-	_HTTP_URL="$(_HTTP_URL)"; \
-	_DATA_HTTP_URL="$(_DATA_HTTP_URL)"; \
-	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "false" ]]; then \
-	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
-	  _DATA_HTTP_URL="$(_GHPAGES_DATA_HTTP_URL)"; \
-	fi; \
-	for _file in "build/"*"tags.html"; do \
-	  sed \
-	    "s|insert.domain.here|$${_HTTP_URL}|g" \
-	    -i \
-	    "$${_file}"; \
-	  sed \
-	    "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
-	    -i \
-	    "$${_file}"; \
-	done; \
-	for _file in "build/"*".rst"; do \
-	  sed \
-	    "s|insert.version.here|$(_VERSION)|g" \
-	    -i \
-	    "$${_file}"; \
-	  sed \
-	    "s|insert.domain.here|$${_HTTP_URL}|g" \
-	    -i \
-	    "$${_file}"; \
-	  sed \
-	    "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
-	    -i \
-	    "$${_file}"; \
-	done; \
-	make \
-	  build-man-html-pandoc; \
-	cd \
-	  build; \
-	rm \
-	  -vrf \
-	  "dark-mode.css" \
-	  *"tags.html" \
-	  "$${PWD}/"*.1 \
-	  "$${PWD}/"*".1.rst" \
-	  "$${PWD}/"*".rst"
-
-build-man-html-docutils:
-
-	cd \
-	  "build"; \
-	for _file in $(MAN_FILES); do \
-	echo \
-	  "Building HTML manual for '$${_file}'."; \
-	  cat \
-	    "$${_file%.rst}" | \
-	    groff \
-	      -mandoc \
-	      -T \
-	        "html" > \
-	    "$${_file%.1.rst}.html"; \
-	done; \
-	echo \
-	  "Building HTML manual index page."; \
-	rst2html \
-	  "$${PWD}/index.rst" \
-	  "$${PWD}/index.html"; \
-
-build-man-html-pandoc:
-
-	cd \
-	  "build"; \
-	for _file in $(MAN_FILES); do \
-	  echo \
-	    "Building HTML manual for '$${_file}'."; \
-	  cat \
-	    "$${PWD}/$${_file%.rst}" | \
-	    groff \
-	      -mandoc \
-	      -T \
-	        "html" > \
-	    "$${PWD}/$${_file%.1.rst}.temp.html" || \
-	  true; \
-	  pandoc \
-	    --verbose \
-	    -f \
-	      "html" \
-	    -M \
-	      "en" \
-	    -H \
-	      "$${PWD}/$${_file%.1.rst}.tags.html" \
-	    -H \
-	      "dark-mode.css" \
-	    -s \
-	      "$${PWD}/$${_file%.1.rst}.temp.html" \
-	    -V \
-	      maxwidth="80%" \
-	    -o \
-	      "$${PWD}/$${_file%.1.rst}.html" || \
-	  true; \
-	  rm \
-	    -vrf \
-	    "$${PWD}/$${_file%.1.rst}.temp.html"; \
-	done; \
-	echo \
-	  "Building HTML manual index."; \
-	rst2html \
-	  --initial-header-level=2 \
-	  "$${PWD}/index.rst" \
-	  "$${PWD}/index.temp.html"; \
-	pandoc \
-	  --verbose \
-	  -M \
-	    "en" \
-	  -f \
-	    "html" \
-	  -H \
-	    "$${PWD}/index.tags.html" \
-	  -H \
-	    "dark-mode.css" \
-	  -V \
-	    title="" \
-	  -V \
-	    maxwidth="80%" \
-	  -s \
-	    "$${PWD}/index.temp.html" \
-	  -o \
-	    "$${PWD}/index.html" || \
-	true; \
-	echo \
-	  "Building AUTHORS file HTML page."; \
-	rst2html \
-	  --initial-header-level=2 \
-	  "$${PWD}/AUTHORS.rst" \
-	  "$${PWD}/AUTHORS.temp.html"; \
-	pandoc \
-	  --verbose \
-	  -M \
-	    "en" \
-	  -f \
-	    "html" \
-	  -H \
-	    "$${PWD}/AUTHORS.tags.html" \
-	  -H \
-	    "dark-mode.css" \
-	  -V \
-	    title="" \
-	  -V \
-	    maxwidth="80%" \
-	  -s \
-	    "$${PWD}/AUTHORS.temp.html" \
-	  -o \
-	    "$${PWD}/AUTHORS.html" || \
-	true; \
-	rm \
-	  -vrf \
-	  "$${PWD}/AUTHORS.temp.html" \
-	  "$${PWD}/index.temp.html"
-
+	    "Build HTML documentation." || \
+	true
 
 install-doc:
 
-	# $(INSTALL_FILE) \
-	#   $(DOC_FILES) \
-	#   -t \
-	#   $(DOC_DIR)
 	$(INSTALL_FILE) \
-	  "README.md" \
+	  $(MD_FILES) \
+	  $(RST_FILES) \
 	  -t \
-	  $(DOC_DIR)/README.man.md
-
-install-man:
-
-	$(_INSTALL_DIR) \
-	  "$(MAN_DIR)/man1"
-	if [[ ! -e "build" ]]; then \
-	  make \
-	    build-man; \
-	fi
-	for _file in $(MAN_FILES); do \
-          $(_INSTALL_FILE) \
-	    "$${PWD}/build/$${_file%.rst}" \
-	    "$(MAN_DIR)/man1/$${_file%.rst}"; \
-	done
+	  $(DOC_DIR)
 
 publish: publish-gh-pages
 
 publish-gh-pages:
 
 	make \
-	  "gh-pages"; \
+	  "build-gh-pages"; \
 	cd \
 	  "build"; \
 	git \
 	  push \
 	    "origin-$(_GITHUB_NS)" \
 	    "gh-pages" \
-	    --force
+	    --force || \
+	true
 
 uninstall: uninstall-man
 
@@ -412,13 +299,12 @@ uninstall-man:
 	done
 
 _PHONY_TARGETS=\
+  build-doc \
+  build-doc-md-docutils \
+  build-doc-md-pandoc \
+  build-doc-rst-docutils \
+  build-doc-rst-pandoc \
   build-gh-pages \
-  build-man \
-  build-man-html \
-  build-man-html-docutils \
-  build-man-html-pandoc \
-  build-man-docutils \
-  build-man-pandoc \
   install \
   install-doc \
   install-man \

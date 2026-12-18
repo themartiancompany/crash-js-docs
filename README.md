@@ -52,6 +52,7 @@ contained in the Crash Bash library.
 
 - [Functions](
     Functions.md)
+
 - [Manual pages](
     crash-js.man.humaninstrumentalityproject.org)
 
@@ -66,8 +67,9 @@ contained in the Crash Bash library.
 ## License
 
 The documentation is released under the terms of the
-GNU Affero General Public License version 3.
+[GNU Affero General Public License version 3](
+  COPYING).
 
 - [Authors](
-    Authors.rst)
+    AUTHORS.rst)
 

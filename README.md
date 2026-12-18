@@ -23,11 +23,11 @@
 
 The
 [Crash Javascript](
-  crash-js.humaninstrumentalityproject.org)
+  https://crash-js.humaninstrumentalityproject.org)
 library facilitates
 writing Javascript modules which do resemble
 [Crash Bash](
-  crash-bash.humaninstrumentalityproject.org)
+  https://crash-bash.humaninstrumentalityproject.org)
 programs and are seamlessly integrated with
 every platform on which it's possible to
 run Javascript (web browsers or Node.js).
@@ -57,7 +57,7 @@ contained in the Crash Bash library.
     Functions.md)
 
 - [Manual pages](
-    crash-js.man.humaninstrumentalityproject.org)
+    https://crash-js.man.humaninstrumentalityproject.org)
 
 ## See also
 
@@ -65,7 +65,7 @@ contained in the Crash Bash library.
     https://github.com/themartiancompany/crash-js)
 
 - [The Crash Bash library](
-    crash-bash.humaninstrumentalityproject.org)
+    https://crash-bash.humaninstrumentalityproject.org)
 
 ## License
 

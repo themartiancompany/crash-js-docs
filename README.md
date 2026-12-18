@@ -21,7 +21,10 @@
 
 # Crash Javascript documentation
 
-The Crash Javascript library facilitates
+The
+[Crash Javascript](
+  crash-js.humaninstrumentalityproject.org)
+library facilitates
 writing Javascript modules which do resemble
 [Crash Bash](
   crash-bash.humaninstrumentalityproject.org)

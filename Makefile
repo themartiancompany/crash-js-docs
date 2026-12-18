@@ -26,7 +26,7 @@
 
 SHELL ?= bash
 _VERSION ?= 1000000000000044.1000000000000001.1000000000000001
-_PROJECT=crash-bash
+_PROJECT=crash-js
 _DATA_TYPE ?= man
 _GHPAGES_CUSTOM_DOMAIN ?= true
 _DOMAIN_ROOT ?= humaninstrumentalityproject.org
